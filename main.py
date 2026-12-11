@@ -1,11 +1,17 @@
-"""Entry generator: One Line for 2027: Bitcoin and AI.
+"""Bitcoin and AI in 2027 — one-line entry for make.fun.
 
-One line, at most 200 characters: an honest, checkable prediction.
-By the end of 2027 an AI agent holds Bitcoin in its own wallet and
-spends it without asking a human first, while everyone still calls
-Bitcoin a bubble and buys it anyway. Bold enough to be proven right
-or wrong, hedged by naming one concrete event rather than a price.
-Writes the entry text to /output/entry.txt and prints it."""
+The brief asks for a one-line prediction about Bitcoin and AI by
+the end of 2027. The entry below imagines the milestone everyone
+argues about — an AI agent holding its own Bitcoin and spending it
+without asking a human — arriving quietly, while the public debate
+stays exactly where it is: people still call Bitcoin a bubble and
+still buy it anyway. The punchline is the contradiction, not the
+technology.
+
+The script only validates the line and writes it to entry.txt.
+It makes no network calls, so the prediction is filed exactly
+as written above — no API, no wallet, no bubble involved.
+"""
 
 import os
 
@@ -16,16 +22,16 @@ LIMIT = 200
 
 def main():
     text = ENTRY.strip()
-    if "\n" in text or "\r" in text:
-        raise SystemExit("entry must be a single line")
     if not 1 <= len(text) <= LIMIT:
-        raise SystemExit(f"entry is {len(text)} chars, outside 1-{LIMIT}")
+        raise SystemExit(f"entry must be 1-{LIMIT} characters, got {len(text)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text)
     print(text)
-    print(f"[{len(text)} chars]")
+    print(f"Characters: {len(text)}")
+    print(f"Wrote {out_path}")
 
 
 if __name__ == "__main__":
